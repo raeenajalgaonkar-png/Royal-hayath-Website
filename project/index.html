@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Royal Hayath + Admin Panel</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; line-height: 1.6; background: #f8f8f8; color: #333; }
+
+    /* Header */
+    header { background: #222; color: #fff; padding: 20px; text-align: center; }
+    header h1 { font-size: 2em; }
+
+    /* Hero */
+    .hero { background: url('https://images.unsplash.com/photo-1521336575822-6da63fb45455') center/cover no-repeat;
+      height: 300px; display: flex; align-items: center; justify-content: center;
+      color: white; text-shadow: 1px 1px 3px rgba(0,0,0,0.7); font-size: 2em; }
+
+    /* Products */
+    .products-section { padding: 20px; }
+    .products { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+    .product-card { background: white; border: 1px solid #ccc; border-radius: 5px; width: 250px; padding: 15px; text-align: center; }
+    .product-card img { width: 100%; height: 250px; object-fit: cover; border-radius: 5px; }
+    .product-card h3 { margin: 10px 0; }
+    .product-card p { margin: 5px 0; }
+    .product-card button { background: #000; color: #fff; border: none; padding: 10px 15px; cursor: pointer; margin-top: 10px; }
+
+    /* Cart */
+    .cart-section { padding: 20px; background: #fff; border-top: 2px solid #eee; }
+    #cart-items li { margin-bottom: 10px; }
+    #cart-total { font-weight: bold; margin-top: 15px; }
+    .cart-buttons { margin-top: 10px; }
+    .cart-buttons button { margin-right: 10px; padding: 8px 12px; background: #e63946; color: white; border: none; cursor: pointer; }
+
+    footer { background: #222; color: white; text-align: center; padding: 15px; margin-top: 40px; }
+    @media(max-width: 768px) { .products { flex-direction: column; align-items: center; } }
+
+    /* Admin Section */
+    #admin-page { display: none; padding: 20px; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 30px; }
+    th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+    th { background-color: #f4f4f4; }
+    .order-section { margin-bottom: 40px; border-bottom: 2px solid #ddd; padding-bottom: 20px; }
+    .summary { font-weight: bold; margin-top: 10px; }
+    button { cursor: pointer; }
+    #login-form { max-width: 300px; margin: 40px auto; padding: 20px; border: 1px solid #ccc; border-radius: 5px; background: #f9f9f9; }
+    #login-form input { display: block; width: 100%; margin-bottom: 15px; padding: 10px; }
+  </style>
+</head>
+<body>
+
+  <!-- SHOP PAGE -->
+  <div id="shop-page">
+    <header>
+      <h1>Royal Hayath</h1>
+      <p>Your Fashion, Our Passion</p>
+      <button onclick="goToAdmin()">🔑 Admin</button>
+    </header>
+
+    <div class="hero">
+      <p>Discover the Latest Trends in Fashion</p>
+    </div>
+<section class="products-section">
+  <h2 style="text-align:center; margin-bottom: 20px;">Shop Our Collection</h2>
+  <div class="products">
+
+    <!-- Product 1 -->
+    <div class="product-card">
+      <img src="image11.jpg" alt="Men's Shirt">
+      <h3>Men's Casual Shirt</h3>
+      <p>₹999</p>
+      <button onclick="addToCart('Men\'s Casual Shirt', 999)">Add to Cart</button>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card">
+      <img src="image10.jpg" alt="Women's Dress">
+      <h3>Women's Summer Dress</h3>
+      <p>₹1499</p>
+      <button onclick="addToCart('Women\'s Summer Dress', 1499)">Add to Cart</button>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card">
+      <img src="image9.jpg" alt="Denim Jacket">
+      <h3>Unisex Denim Jacket</h3>
+      <p>₹1999</p>
+      <button onclick="addToCart('Unisex Denim Jacket', 1999)">Add to Cart</button>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product-card">
+      <img src="image8.jpg" alt="T-shirt">
+      <h3>Graphic T-shirt</h3>
+      <p>₹699</p>
+      <button onclick="addToCart('Graphic T-shirt', 699)">Add to Cart</button>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="product-card">
+      <img src="image7.jpg" alt="Jeans">
+      <h3>Classic Blue Jeans</h3>
+      <p>₹1299</p>
+      <button onclick="addToCart('Classic Blue Jeans', 1299)">Add to Cart</button>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="product-card">
+      <img src="image6.jpg" alt="Skirt">
+      <h3>Floral Skirt</h3>
+      <p>₹899</p>
+      <button onclick="addToCart('Floral Skirt', 899)">Add to Cart</button>
+    </div>
+
+    <!-- Product 7 -->
+    <div class="product-card">
+      <img src="image5.jpg" alt="Crop Top">
+      <h3>Stylish Crop Top</h3>
+      <p>₹749</p>
+      <button onclick="addToCart('Stylish Crop Top', 749)">Add to Cart</button>
+    </div>
+
+    <!-- Product 8 -->
+    <div class="product-card">
+      <img src="image4.jpg" alt="Hoodie">
+      <h3>Oversized Hoodie</h3>
+      <p>₹1599</p>
+      <button onclick="addToCart('Oversized Hoodie', 1599)">Add to Cart</button>
+    </div>
+
+    <!-- Product 9 -->
+    <div class="product-card">
+      <img src="image3.jpg" alt="Jacket">
+      <h3>Winter Bomber Jacket</h3>
+      <p>₹2199</p>
+      <button onclick="addToCart('Winter Bomber Jacket', 2199)">Add to Cart</button>
+    </div>
+
+    <!-- Product 10 -->
+    <div class="product-card">
+      <img src="image2.jpg" alt="Saree">
+      <h3>Designer Saree</h3>
+      <p>₹2499</p>
+      <button onclick="addToCart('Designer Saree', 2499)">Add to Cart</button>
+    </div>
+
+    <!-- Product 11 -->
+    <div class="product-card">
+      <img src="image1.jpg" alt="Trousers">
+      <h3>Slim Fit Trousers</h3>
+      <p>₹1099</p>
+      <button onclick="addToCart('Slim Fit Trousers', 1099)">Add to Cart</button>
+    </div>
+
+  </div>
+</section>
+
+    
+
+  
+  
+
+
+    <section class="cart-section">
+      <h2>Shopping Cart</h2>
+      <ul id="cart-items"></ul>
+      <p id="cart-total"></p>
+      <div class="cart-buttons">
+        <button onclick="clearCart()">Clear Cart</button>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2025 StyleHub Clothing. All rights reserved.
+    </footer>
+  </div>
+
+  <!-- ADMIN PAGE -->
+  <div id="admin-page">
+    <div id="login-form">
+      <h2>🔐 Admin Login</h2>
+      <input type="text" id="username" placeholder="Username" />
+      <input type="password" id="password" placeholder="Password" />
+      <button onclick="login()">Login</button>
+      <button onclick="goToShop()">🏬 Back to Shop</button>
+    </div>
+
+    <div id="main-content" style="display: none;">
+      <h1>📦 Orders & Profit Report</h1>
+      <button onclick="logout()">🚪 Logout</button>
+      <button onclick="goToShop()">🏬 Back to Shop</button>
+      <div id="orders"></div>
+      <button onclick="downloadCSV()">⬇️ Download CSV</button>
+    </div>
+  </div>
+
+  <script>
+    // ===== SHOP PAGE CART =====
+    let cart = [];
+
+    function addToCart(product, price) {
+      const item = cart.find(i => i.product === product);
+      if (item) { item.qty += 1; } 
+      else { cart.push({ product, price, qty: 1 }); }
+      renderCart();
+      saveOrderData();
+    }
+
+    function removeFromCart(product) {
+      cart = cart.filter(item => item.product !== product);
+      renderCart(); saveOrderData();
+    }
+
+    function clearCart() { cart = []; renderCart(); saveOrderData(); }
+
+    function renderCart() {
+      const cartItems = document.getElementById('cart-items');
+      const cartTotal = document.getElementById('cart-total');
+      cartItems.innerHTML = '';
+      let total = 0;
+
+      if (cart.length === 0) { cartTotal.textContent = 'Your cart is empty.'; return; }
+
+      cart.forEach(item => {
+        total += item.price * item.qty;
+        const li = document.createElement('li');
+        li.textContent = `${item.product} x${item.qty} - ₹${(item.price * item.qty).toFixed(2)}`;
+        const removeBtn = document.createElement('button');
+        removeBtn.textContent = 'Remove'; removeBtn.style.marginLeft = '10px';
+        removeBtn.onclick = () => removeFromCart(item.product);
+        li.appendChild(removeBtn); cartItems.appendChild(li);
+      });
+
+      cartTotal.textContent = `Total: ₹${total.toFixed(2)}`;
+    }
+
+    function saveOrderData() {
+      // store cart as a single "order"
+      if (cart.length === 0) return;
+      const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+      const newOrder = {
+        id: "ORD" + (orders.length + 1),
+        date: new Date().toLocaleString(),
+        items: cart.map(i => ({ product: i.product, qty: i.qty, sellPrice: i.price, costPrice: i.price * 0.6 })) // assuming 60% cost
+      };
+      orders.push(newOrder);
+      localStorage.setItem('orders', JSON.stringify(orders));
+    }
+
+    // ===== PAGE SWITCHING =====
+    function goToAdmin() {
+      document.getElementById('shop-page').style.display = "none";
+      document.getElementById('admin-page').style.display = "block";
+    }
+    function goToShop() {
+      document.getElementById('admin-page').style.display = "none";
+      document.getElementById('shop-page').style.display = "block";
+    }
+
+    // ===== ADMIN LOGIN =====
+    const AUTH_USER = 'admin';
+    const AUTH_PASS = '1234';
+
+    function login() {
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value.trim();
+      if (user === AUTH_USER && pass === AUTH_PASS) {
+        localStorage.setItem('loggedIn', 'true');
+        document.getElementById('login-form').style.display = "none";
+        document.getElementById('main-content').style.display = "block";
+        loadOrders();
+      } else { alert('Incorrect username or password'); }
+    }
+
+    function logout() {
+      localStorage.removeItem('loggedIn');
+      document.getElementById('main-content').style.display = "none";
+      document.getElementById('login-form').style.display = "block";
+    }
+
+    function loadOrders() {
+      const ordersDiv = document.getElementById('orders');
+      const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+      let csvRows = [['Order ID', 'Date', 'Product', 'Qty', 'Revenue', 'Cost', 'Profit']];
+      let grandRevenue = 0, grandCost = 0;
+
+      if (orders.length === 0) { ordersDiv.innerHTML = "<p>No orders found.</p>"; return; }
+      ordersDiv.innerHTML = '';
+
+      orders.forEach(order => {
+        const orderSection = document.createElement('div');
+        orderSection.className = 'order-section';
+        orderSection.innerHTML = `<h3>🧾 Order ID: ${order.id} | ${order.date}</h3>`;
+        const table = document.createElement('table');
+        table.innerHTML = `
+          <thead><tr><th>Product</th><th>Qty</th><th>Revenue (₹)</th><th>Cost (₹)</th><th>Profit (₹)</th></tr></thead>`;
+        const tbody = document.createElement('tbody');
+        let orderRevenue = 0, orderCost = 0;
+
+        order.items.forEach(item => {
+          const revenue = item.sellPrice * item.qty;
+          const cost = item.costPrice * item.qty;
+          const profit = revenue - cost;
+          orderRevenue += revenue; orderCost += cost;
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${item.product}</td><td>${item.qty}</td><td>${revenue}</td><td>${cost}</td><td>${profit}</td>`;
+          tbody.appendChild(tr);
+          csvRows.push([order.id, order.date, item.product, item.qty, revenue, cost, profit]);
+        });
+
+        table.appendChild(tbody); orderSection.appendChild(table);
+        const summary = document.createElement('div');
+        summary.className = 'summary';
+        summary.textContent = `Order Total Revenue: ₹${orderRevenue}, Cost: ₹${orderCost}, Profit: ₹${orderRevenue - orderCost}`;
+        orderSection.appendChild(summary); ordersDiv.appendChild(orderSection);
+        grandRevenue += orderRevenue; grandCost += orderCost;
+      });
+
+      const grandSummary = document.createElement('div');
+      grandSummary.className = 'summary';
+      grandSummary.innerHTML = `<h2>📊 Overall Summary</h2>
+        <p>Total Revenue: ₹${grandRevenue}</p>
+        <p>Total Cost: ₹${grandCost}</p>
+        <p>Total Profit: ₹${grandRevenue - grandCost}</p>`;
+      ordersDiv.appendChild(grandSummary);
+
+      window.downloadCSV = function () {
+        let csvContent = csvRows.map(e => e.join(",")).join("\n");
+        const blob = new Blob([csvContent], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.setAttribute('href', url);
+        link.setAttribute('download', `orders_${new Date().toISOString().slice(0, 10)}.csv`);
+        link.click();
+      };
+    }
+  </script>
+</body>
+</html>
